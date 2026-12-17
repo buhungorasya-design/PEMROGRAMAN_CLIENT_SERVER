@@ -207,9 +207,9 @@
   z-index: 1;
   display: grid;
   width: min(1220px, 100%);
-  grid-template-columns: minmax(0, 1.04fr) minmax(400px, 0.96fr);
+  grid-template-columns: minmax(0, 1.2fr) minmax(380px, 0.8fr);
   align-items: center;
-  gap: clamp(42px, 6vw, 88px);
+  gap: clamp(36px, 4vw, 58px);
   margin: 0 auto;
   padding: 0 clamp(20px, 4vw, 48px);
 }
@@ -238,21 +238,23 @@
 }
 
 .home-page:not(.student-app) .community-hero-copy h1 {
-  max-width: 670px;
+  max-width: 760px;
   margin: 0;
   color: #fffdf6;
-  font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
-  font-size: clamp(52px, 6vw, 78px);
-  font-weight: 600;
-  letter-spacing: -0.055em;
-  line-height: 0.99;
+  font-family: inherit;
+  font-size: clamp(50px, 4.8vw, 68px);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1.01;
 }
 
 .home-page:not(.student-app) .community-hero-copy h1 span {
-  color: var(--siabak-gold);
-  font-style: italic;
-  background: none;
-  -webkit-text-fill-color: currentColor;
+  color: transparent;
+  font-style: normal;
+  background: linear-gradient(100deg, #8ff3df 0%, #7de6e3 48%, #ffd17f 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .home-page:not(.student-app) .community-hero-copy > p:not(.home-eyebrow) {
@@ -390,7 +392,7 @@
   max-width: 340px;
   margin: 0;
   color: var(--siabak-ink);
-  font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  font-family: inherit;
   font-size: clamp(23px, 2.2vw, 29px);
   font-weight: 600;
   letter-spacing: -0.035em;
@@ -567,7 +569,7 @@
   max-width: 650px;
   margin: 0;
   color: var(--siabak-ink);
-  font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  font-family: inherit;
   font-size: clamp(34px, 4vw, 50px);
   font-weight: 600;
   letter-spacing: -0.045em;
@@ -650,7 +652,7 @@
 .home-page:not(.student-app) .feature-card h3 {
   margin: 26px 0 8px;
   color: var(--siabak-ink);
-  font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  font-family: inherit;
   font-size: 23px;
   font-weight: 600;
   letter-spacing: -0.025em;
@@ -754,7 +756,7 @@
 .home-page:not(.student-app) .community-card h3 {
   margin: 33px 0 9px;
   color: var(--siabak-ink);
-  font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  font-family: inherit;
   font-size: 25px;
   font-weight: 600;
   letter-spacing: -0.03em;
@@ -836,7 +838,7 @@
   max-width: 720px;
   margin: 0 auto 30px;
   color: var(--siabak-ink);
-  font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  font-family: inherit;
   font-size: clamp(27px, 3vw, 38px);
   font-weight: 600;
   letter-spacing: -0.04em;
@@ -902,7 +904,7 @@
 
 .home-page:not(.student-app) .service-card strong {
   color: var(--siabak-ink);
-  font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  font-family: inherit;
   font-size: 21px;
 }
 
@@ -1028,12 +1030,12 @@
   }
 
   .home-page:not(.student-app) .community-hero.siakad-hero .community-hero-inner {
-    grid-template-columns: minmax(0, 1fr) minmax(360px, 0.94fr);
-    gap: 38px;
+    grid-template-columns: minmax(0, 1.08fr) minmax(340px, 0.92fr);
+    gap: clamp(26px, 3.5vw, 36px);
   }
 
   .home-page:not(.student-app) .community-hero-copy h1 {
-    font-size: clamp(48px, 5.7vw, 66px);
+    font-size: clamp(46px, 5.2vw, 60px);
   }
 }
 
