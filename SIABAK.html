@@ -4,13 +4,16 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>SIABAK - Sistem Absensi Akademik</title>
+    <meta name="description" content="SIABAK menyatukan alur absensi mahasiswa, pengelolaan kelas dosen, dan data akademik dalam satu portal kampus." />
+    <meta name="theme-color" content="#102a38" />
     <link rel="icon" type="image/png" sizes="256x256" href="siabak-favicon.png?v=20261125" />
-    <link rel="stylesheet" href="Visual.css?v=20261217-interaction-polish-v21" />
+    <link rel="stylesheet" href="Visual.css?v=20261217-home-refresh-v22" />
+    <link rel="stylesheet" href="SIABAK-Home.css?v=20261217-premium-v1" />
   </head>
 
   <body class="home-page">
     <header class="header">
-      <nav class="navbar">
+      <nav class="navbar" aria-label="Navigasi utama">
         <a class="logo" href="#beranda" aria-label="Beranda">
           <img src="Logo SIABAK Akademik Modern.png" alt="SIABAK - Sistem Absensi Akademik" class="logo-image" />
           <span>Portal Absensi</span>
@@ -28,16 +31,16 @@
           <a class="nav-button" id="dashboard-button" href="Dasbor/Beranda.php" hidden>Beranda</a>
           <button type="button" class="nav-button nav-button-secondary" id="logout-button" hidden>Keluar / Ganti akun</button>
         </div>
-        <p class="account-message" id="account-message" role="status" hidden></p>
       </nav>
     </header>
+    <p class="account-message" id="account-message" role="status" hidden></p>
 
     <main class="community-home">
       <section class="community-hero siakad-hero" id="beranda">
         <div class="home-container community-hero-inner">
           <div class="community-hero-copy">
             <p class="home-eyebrow">SIABAK <span aria-hidden="true">/</span> SISTEM ABSENSI AKADEMIK</p>
-            <h1>Kehadiran kampus,<br /><span>lebih mudah dan akurat.</span></h1>
+            <h1>Presensi kampus,<br /><span>lebih tertata.</span></h1>
             <p>Kelola absensi dalam satu alur: pilih kelas, verifikasi lokasi dan biometrik, lalu catat kehadiran dengan rapi.</p>
             <div class="home-actions">
               <button type="button" class="community-join-button siakad-primary" id="community-join-button">Mulai absensi <span aria-hidden="true">→</span></button>
@@ -65,6 +68,7 @@
                   <span aria-hidden="true">01</span>
                   <h3>Mahasiswa</h3>
                   <p>Absensi &amp; profil</p>
+                  <span class="role-action" aria-hidden="true">Masuk <b>↗</b></span>
                 </div>
               </article>
               <article class="attendance-role-profile attendance-role-profile-lecturer" role="button" tabindex="0" aria-label="Masuk sebagai Dosen" data-role="dosen">
@@ -75,6 +79,7 @@
                   <span aria-hidden="true">02</span>
                   <h3>Dosen</h3>
                   <p>Jadwal &amp; kelas</p>
+                  <span class="role-action" aria-hidden="true">Masuk <b>↗</b></span>
                 </div>
               </article>
               <article class="attendance-role-profile attendance-role-profile-operator" role="button" tabindex="0" aria-label="Masuk sebagai Operator" data-role="admin">
@@ -85,6 +90,7 @@
                   <span aria-hidden="true">03</span>
                   <h3>Operator</h3>
                   <p>Data akademik</p>
+                  <span class="role-action" aria-hidden="true">Masuk <b>↗</b></span>
                 </div>
               </article>
             </div>
@@ -100,8 +106,8 @@
         <div class="home-container">
           <div class="home-section-intro">
             <p class="home-eyebrow">DIBUAT UNTUK AKTIVITAS KAMPUS</p>
-            <h2>Absensi yang tertib, dari kelas sampai rekap.</h2>
-            <p>Fitur yang saling terhubung membantu mahasiswa mencatat kehadiran dan memudahkan dosen mengelola akses kelas.</p>
+            <h2>Seluruh aktivitas kehadiran, dalam satu sistem.</h2>
+            <p>Dari validasi lokasi hingga pengelolaan akses kelas—setiap peran mendapat alur kerja yang jelas dan terhubung.</p>
           </div>
           <div class="feature-card-grid">
             <article class="feature-card">
