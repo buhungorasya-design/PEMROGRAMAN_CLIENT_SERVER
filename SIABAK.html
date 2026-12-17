@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>SIABAK - Sistem Absensi Akademik</title>
     <link rel="icon" type="image/png" sizes="256x256" href="siabak-favicon.png?v=20261125" />
-    <link rel="stylesheet" href="Visual.css?v=20261212-campus-editorial-v20" />
+    <link rel="stylesheet" href="Visual.css?v=20261217-interaction-polish-v21" />
   </head>
 
   <body class="home-page">
@@ -57,7 +57,7 @@
               <span class="visual-shield" aria-hidden="true">✓</span>
             </div>
             <div class="attendance-role-gallery" role="group" aria-label="Mahasiswa, dosen, dan operator">
-              <article class="attendance-role-profile attendance-role-profile-student">
+              <article class="attendance-role-profile attendance-role-profile-student" role="button" tabindex="0" aria-label="Masuk sebagai Mahasiswa" data-role="mahasiswa">
                 <figure class="attendance-role-profile-art">
                   <img src="login_mahasiswa.png" alt="" aria-hidden="true" />
                 </figure>
@@ -67,7 +67,7 @@
                   <p>Absensi &amp; profil</p>
                 </div>
               </article>
-              <article class="attendance-role-profile attendance-role-profile-lecturer">
+              <article class="attendance-role-profile attendance-role-profile-lecturer" role="button" tabindex="0" aria-label="Masuk sebagai Dosen" data-role="dosen">
                 <figure class="attendance-role-profile-art">
                   <img src="login_dosen.png" alt="" aria-hidden="true" />
                 </figure>
@@ -77,7 +77,7 @@
                   <p>Jadwal &amp; kelas</p>
                 </div>
               </article>
-              <article class="attendance-role-profile attendance-role-profile-operator">
+              <article class="attendance-role-profile attendance-role-profile-operator" role="button" tabindex="0" aria-label="Masuk sebagai Operator" data-role="admin">
                 <figure class="attendance-role-profile-art">
                   <img src="login_operator.png" alt="" aria-hidden="true" />
                 </figure>
@@ -338,6 +338,6 @@
     </footer>
 
     <script src="Wilayah.js?v=20261129"></script>
-    <script src="Login.js?v=20261201-email-verification-step"></script>
+    <script src="Login.js?v=20261217-role-shortcuts-v22"></script>
     </body>
 </html>

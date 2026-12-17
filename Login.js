@@ -117,6 +117,28 @@ function closeServiceModal() {
 	document.body.style.overflow = "";
 }
 
+const roleLabels = {
+	dosen: "Dosen",
+	mahasiswa: "Mahasiswa",
+	admin: "Operator",
+};
+
+function openLoginForRole(role) {
+	const roleLabel = roleLabels[role];
+	if (!roleLabel) {
+		return;
+	}
+
+	loginRoleSelect.value = role;
+	loginTitle.textContent = `Masuk Sebagai ${roleLabel}`;
+	loginForm.querySelector(".auth-switch").hidden = role !== "mahasiswa";
+	closeServiceModal();
+	loginModal.hidden = false;
+	document.body.style.overflow = "hidden";
+	loginMessage.textContent = "";
+	document.getElementById("username").focus();
+}
+
 loginButton.addEventListener("click", openServiceModal);
 communityJoinButton?.addEventListener("click", openServiceModal);
 closeLoginButton.addEventListener("click", closeLoginModal);
@@ -128,21 +150,16 @@ serviceModal.addEventListener("click", (event) => {
 });
 document.querySelectorAll(".service-card").forEach((card) => {
 	card.addEventListener("click", () => {
-		const role = card.dataset.role;
-		const roleLabel = {
-			dosen: "Dosen",
-			mahasiswa: "Mahasiswa",
-			admin: "Operator",
-		};
-		loginRoleSelect.value = role;
-		loginTitle.textContent = `Masuk Sebagai ${roleLabel[role] || "Pengguna"}`;
-		const authSwitch = loginForm.querySelector(".auth-switch");
-		authSwitch.hidden = role !== "mahasiswa";
-		closeServiceModal();
-		loginModal.hidden = false;
-		document.body.style.overflow = "hidden";
-		loginMessage.textContent = "";
-		document.getElementById("username").focus();
+		openLoginForRole(card.dataset.role);
+	});
+});
+document.querySelectorAll(".attendance-role-profile[role='button']").forEach((card) => {
+	card.addEventListener("click", () => openLoginForRole(card.dataset.role));
+	card.addEventListener("keydown", (event) => {
+		if (event.key === "Enter" || event.key === " ") {
+			event.preventDefault();
+			openLoginForRole(card.dataset.role);
+		}
 	});
 });
 registerButton.addEventListener("click", openRegisterModal);
@@ -406,6 +423,54 @@ async function updateAccountButtons() {
 	} catch {
 		accountMessage.textContent = "Status sesi tidak dapat diperiksa. Pastikan server aktif.";
 		accountMessage.hidden = false;
+	}
+}
+
+const landingNavLinks = [...document.querySelectorAll(".home-page:not(.student-app) .nav-menu a[href^='#']")];
+const landingSections = landingNavLinks
+	.map((link) => document.querySelector(link.getAttribute("href")))
+	.filter(Boolean);
+
+if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+	document.documentElement.style.scrollBehavior = "smooth";
+}
+
+if ("IntersectionObserver" in window) {
+	const navObserver = new IntersectionObserver((entries) => {
+		const visibleSection = entries
+			.filter((entry) => entry.isIntersecting)
+			.sort((first, second) => second.intersectionRatio - first.intersectionRatio)[0];
+		if (!visibleSection) {
+			return;
+		}
+
+		landingNavLinks.forEach((link) => {
+			if (link.hash === `#${visibleSection.target.id}`) {
+				link.setAttribute("aria-current", "page");
+			} else {
+				link.removeAttribute("aria-current");
+			}
+		});
+	}, {
+		rootMargin: "-20% 0px -65% 0px",
+		threshold: [0, 0.25, 0.5],
+	});
+	landingSections.forEach((section) => navObserver.observe(section));
+
+	if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+		const revealObserver = new IntersectionObserver((entries, observer) => {
+			entries.forEach((entry) => {
+				if (entry.isIntersecting) {
+					entry.target.classList.add("is-visible");
+					observer.unobserve(entry.target);
+				}
+			});
+		}, { threshold: 0.12, rootMargin: "0px 0px -24px 0px" });
+
+		document.querySelectorAll(".feature-card, .community-card").forEach((card) => {
+			card.classList.add("home-reveal");
+			revealObserver.observe(card);
+		});
 	}
 }
 
