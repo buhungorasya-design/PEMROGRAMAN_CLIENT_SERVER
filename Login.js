@@ -467,7 +467,7 @@ if ("IntersectionObserver" in window) {
 			});
 		}, { threshold: 0.12, rootMargin: "0px 0px -24px 0px" });
 
-		document.querySelectorAll(".feature-card, .community-card").forEach((card) => {
+		document.querySelectorAll(".home-section-intro, .community-section-heading, .feature-card, .community-card").forEach((card) => {
 			card.classList.add("home-reveal");
 			revealObserver.observe(card);
 		});
