@@ -446,16 +446,16 @@
 
 .home-page:not(.student-app) .attendance-role-profile-copy {
   position: relative;
-  grid-template-columns: 24px minmax(0, 1fr);
-  gap: 4px 8px;
+  grid-template-columns: 22px minmax(0, 1fr);
+  gap: 4px 4px;
   min-height: 78px;
   padding: 11px 10px 12px;
   border-top: 1px solid #eef0ea;
 }
 
 .home-page:not(.student-app) .attendance-role-profile-copy > span:first-child {
-  width: 24px;
-  height: 24px;
+  width: 22px;
+  height: 22px;
   border-radius: 8px;
   background: #eaf3ef;
   color: var(--siabak-teal);
@@ -475,18 +475,29 @@
 }
 
 .home-page:not(.student-app) .attendance-role-profile-copy .role-action {
-  display: flex;
+  display: inline-flex;
   grid-column: 1 / -1;
   align-items: center;
-  justify-content: space-between;
+  justify-self: start;
+  justify-content: center;
+  gap: 5px;
+  width: fit-content;
+  max-width: 100%;
+  min-width: 0;
+  height: auto;
+  min-height: 26px;
+  box-sizing: border-box;
   margin-top: 5px;
-  padding-top: 7px;
-  border-top: 1px solid #eef0ea;
+  padding: 5px 8px;
+  border: 0;
+  border-radius: 999px;
   color: var(--siabak-teal);
   font-size: 9px;
   font-weight: 750;
   letter-spacing: 0.06em;
+  line-height: 1;
   text-transform: uppercase;
+  white-space: nowrap;
 }
 
 .home-page:not(.student-app) .attendance-role-profile-copy .role-action b {
@@ -1515,8 +1526,23 @@
     gap: 6px;
   }
 
+  .home-page:not(.student-app) .attendance-role-profile-copy {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home-page:not(.student-app) .attendance-role-profile-copy > span:first-child {
+    display: none;
+  }
+
+  .home-page:not(.student-app) .attendance-role-profile-copy h3,
+  .home-page:not(.student-app) .attendance-role-profile-copy p {
+    grid-column: 1 / -1;
+  }
+
   .home-page:not(.student-app) .attendance-role-profile-copy .role-action {
-    font-size: 7px;
+    font-size: 8px;
+    padding-right: 7px;
+    padding-left: 7px;
   }
 }
 
