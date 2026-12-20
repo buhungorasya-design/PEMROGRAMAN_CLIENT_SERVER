@@ -102,6 +102,28 @@ textarea:focus-visible {
   from { opacity: 0; transform: translateY(6px); }
 }
 
+/* ---------- Reveal bertahap pada konten homepage dan dashboard ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .ux-reveal {
+    opacity: 0;
+    translate: 0 24px;
+    scale: 0.985;
+    transition:
+      opacity 680ms ease,
+      translate 680ms var(--ux-ease),
+      scale 680ms var(--ux-ease);
+    transition-delay: var(--ux-reveal-delay, 0ms);
+    will-change: opacity, translate, scale;
+  }
+
+  .ux-reveal.is-visible {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+    will-change: auto;
+  }
+}
+
 /* ---------- Indikator gulir ---------- */
 .ux-progress {
   position: fixed;
@@ -480,12 +502,13 @@ button[aria-busy="true"] {
 
 /* ---------- Tabel ---------- */
 .attendance-table tbody tr {
-  transition: background-color 160ms ease;
+  transition: background-color 200ms ease, box-shadow 200ms ease;
 }
 
 @media (hover: hover) {
   .attendance-table tbody tr:hover {
     background: rgba(8, 145, 162, 0.07);
+    box-shadow: inset 3px 0 var(--ux-teal);
   }
 }
 
@@ -810,6 +833,15 @@ td > .admin-empty,
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .ux-reveal,
+  .ux-reveal.is-visible {
+    opacity: 1;
+    translate: none;
+    scale: 1;
+    transition: none;
+    will-change: auto;
   }
 
   *,

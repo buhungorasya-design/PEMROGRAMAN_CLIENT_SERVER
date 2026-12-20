@@ -19,6 +19,55 @@
         }
     };
 
+    /* ---------- 0. Munculkan konten bertahap saat masuk viewport ---------- */
+    const REVEAL_SELECTOR = [
+        ".home-page:not(.student-app) .community-section-heading",
+        ".home-page:not(.student-app) .feature-card",
+        ".home-page:not(.student-app) .community-card",
+        ".student-app-content > .student-page-heading",
+        ".student-app-content > .student-content-panel",
+        ".student-app-content .student-summary-card",
+        ".student-app-content .admin-heading",
+        ".student-app-content .admin-stat-card",
+        ".student-app-content .admin-panel",
+        ".student-app-content .room-card"
+    ].join(",");
+
+    const initReveal = () => {
+        if (reduceMotion || !("IntersectionObserver" in window)) return;
+
+        const observed = new WeakSet();
+        const observer = new IntersectionObserver((entries, currentObserver) => {
+            entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                entry.target.classList.add("is-visible");
+                currentObserver.unobserve(entry.target);
+            });
+        }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+
+        const observe = (node) => {
+            if (!(node instanceof Element) || observed.has(node) || !node.matches(REVEAL_SELECTOR)) return;
+            observed.add(node);
+            const siblings = [...node.parentElement.children].filter((sibling) => sibling.matches(REVEAL_SELECTOR));
+            const index = siblings.indexOf(node);
+            node.style.setProperty("--ux-reveal-delay", `${Math.min(index, 4) * 75}ms`);
+            node.classList.add("ux-reveal");
+            observer.observe(node);
+        };
+
+        document.querySelectorAll(REVEAL_SELECTOR).forEach(observe);
+
+        const contentObserver = new MutationObserver((records) => {
+            records.forEach((record) => {
+                record.addedNodes.forEach((node) => {
+                    observe(node);
+                    if (node instanceof Element) node.querySelectorAll(REVEAL_SELECTOR).forEach(observe);
+                });
+            });
+        });
+        contentObserver.observe(document.body, { childList: true, subtree: true });
+    };
+
     /* ---------- 1. Indikator gulir + bayangan header ---------- */
     const initScroll = () => {
         const bar = document.createElement("div");
@@ -199,6 +248,7 @@
     };
 
     onReady(() => {
+        initReveal();
         initScroll();
         initRipple();
         initGlow();
