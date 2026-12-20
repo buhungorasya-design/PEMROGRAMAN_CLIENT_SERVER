@@ -33,7 +33,7 @@ $studentPageIcons = [
     <title><?= studentEscape($studentPageTitles[$activeStudentPage] ?? "Mahasiswa") ?> | Absensi Kampus</title>
     <link rel="icon" type="image/png" sizes="256x256" href="../siabak-favicon.png?v=20261125" />
     <link rel="stylesheet" href="../Visual.css?v=20261210-academic-ui-v19" />
-    <link rel="stylesheet" href="../SIABAK-UX.css?v=20261220-ux-v2-motion" />
+    <link rel="stylesheet" href="../SIABAK-UX.css?v=20261220-ux-v3-motion" />
     <script src="Dashboard_Navigation.js" defer></script>
     <script src="../SIABAK-UX.js?v=20261220-ux-v2-motion" defer></script>
 </head>
