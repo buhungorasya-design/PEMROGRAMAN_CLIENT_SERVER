@@ -1,0 +1,837 @@
+/* =========================================================
+   SIABAK UX layer
+   Lapisan interaksi dan polesan visual. Dimuat PALING AKHIR setelah
+   Visual.css / SIABAK-Home.css. File ini hanya mengubah tampilan:
+   tidak ada logika, alur, atau markup yang diubah.
+   Hapus tautan file ini untuk kembali ke tampilan lama.
+   ========================================================= */
+
+:root {
+  --ux-ink: #0b2a3b;
+  --ux-ink-soft: #3d5568;
+  --ux-teal: #0891a2;
+  --ux-teal-deep: #087c89;
+  --ux-teal-glow: rgba(8, 145, 162, 0.22);
+  --ux-gold: #e6b86a;
+  --ux-ok: #15945a;
+  --ux-warn: #b45309;
+  --ux-danger: #c0392b;
+  --ux-line: #dce5f4;
+  --ux-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ux-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ux-focus: 0 0 0 3px #ffffff, 0 0 0 5px var(--ux-teal);
+}
+
+/* ---------- Dasar ---------- */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+}
+
+::selection {
+  background: rgba(8, 145, 162, 0.28);
+  color: inherit;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  -webkit-tap-highlight-color: transparent;
+}
+
+h1, h2, h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+.attendance-table td,
+.attendance-table th,
+.student-summary-card strong,
+.admin-stat-card strong,
+.admin-percent-head {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Fokus keyboard yang selalu terlihat */
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: var(--ux-focus);
+}
+
+.login-box input:focus-visible,
+.register-box input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  box-shadow: 0 0 0 4px var(--ux-teal-glow);
+  border-color: var(--ux-teal) !important;
+}
+
+/* Scrollbar halus */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(8, 145, 162, 0.45) transparent;
+}
+
+/* ---------- Transisi antarhalaman ---------- */
+@view-transition {
+  navigation: auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root) {
+    animation: 160ms ease-in both ux-page-out;
+  }
+
+  ::view-transition-new(root) {
+    animation: 320ms var(--ux-ease) both ux-page-in;
+  }
+}
+
+@keyframes ux-page-out {
+  to { opacity: 0; }
+}
+
+@keyframes ux-page-in {
+  from { opacity: 0; transform: translateY(6px); }
+}
+
+/* ---------- Indikator gulir ---------- */
+.ux-progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 2000;
+  height: 3px;
+  pointer-events: none;
+  background: transparent;
+}
+
+.ux-progress::after {
+  content: "";
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--ux-teal), var(--ux-gold));
+  transform-origin: left center;
+  transform: scaleX(var(--ux-scroll, 0));
+  border-radius: 0 3px 3px 0;
+}
+
+/* Header: bayangan hadir ketika halaman bergulir */
+.header {
+  transition: box-shadow 240ms ease, background-color 240ms ease;
+}
+
+.header.ux-scrolled {
+  box-shadow: 0 10px 30px rgba(8, 28, 48, 0.18);
+}
+
+/* ---------- Tombol ---------- */
+.nav-button,
+.home-button,
+.submit-button,
+.location-button,
+.room-action,
+.community-join-button,
+.siakad-primary,
+.siakad-outline,
+.home-secondary-link,
+.text-button {
+  transition:
+    transform 200ms var(--ux-ease),
+    box-shadow 200ms var(--ux-ease),
+    background-color 200ms ease,
+    border-color 200ms ease,
+    filter 200ms ease,
+    color 200ms ease;
+}
+
+@media (hover: hover) {
+  .nav-button:hover:not(:disabled),
+  .home-button:hover:not(:disabled),
+  .submit-button:hover:not(:disabled),
+  .room-action:hover:not(:disabled),
+  .community-join-button:hover:not(:disabled),
+  .siakad-primary:hover,
+  .siakad-outline:hover,
+  .home-secondary-link:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(8, 40, 60, 0.22);
+  }
+}
+
+.nav-button:active:not(:disabled),
+.home-button:active:not(:disabled),
+.submit-button:active:not(:disabled),
+.room-action:active:not(:disabled),
+.community-join-button:active:not(:disabled),
+.siakad-primary:active,
+.siakad-outline:active {
+  transform: translateY(0) scale(0.97);
+  box-shadow: 0 3px 8px rgba(8, 40, 60, 0.18);
+  transition-duration: 80ms;
+}
+
+/* Tombol nonaktif: jelas tidak bisa ditekan, tanpa warna pink yang membingungkan */
+.room-action:disabled,
+.home-button:disabled,
+.submit-button:disabled,
+.location-button:disabled {
+  opacity: 1;
+  filter: grayscale(0.85) brightness(1.05);
+  background: #cfd8e3 !important;
+  background-image: none !important;
+  color: #66758a !important;
+  box-shadow: none !important;
+  cursor: not-allowed;
+}
+
+/* Riak (ripple) saat disentuh */
+.ux-ripple-host {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.ux-ripple {
+  position: absolute;
+  z-index: 0;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.22;
+  transform: scale(0);
+  pointer-events: none;
+  animation: ux-ripple 620ms var(--ux-ease) forwards;
+}
+
+@keyframes ux-ripple {
+  to { transform: scale(1); opacity: 0; }
+}
+
+/* Tombol yang sedang memproses */
+button[aria-busy="true"] {
+  cursor: progress;
+}
+
+/* ---------- Kartu: sorotan mengikuti kursor ---------- */
+.ux-glow-host {
+  position: relative;
+  isolation: isolate;
+}
+
+.ux-glow {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    380px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(8, 200, 215, 0.16),
+    transparent 62%
+  );
+  transition: opacity 260ms ease;
+}
+
+.ux-glow-host:hover > .ux-glow {
+  opacity: 1;
+}
+
+/* Kartu peran: miring 3D mengikuti kursor */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .ux-tilt {
+    transform-style: preserve-3d;
+    will-change: transform;
+    transition: transform 260ms var(--ux-ease), box-shadow 260ms ease;
+  }
+
+  .ux-tilt.is-tilting {
+    transition: transform 60ms linear, box-shadow 260ms ease;
+    transform: perspective(900px) translateY(-6px) rotateX(var(--ux-rx, 0deg)) rotateY(var(--ux-ry, 0deg));
+    box-shadow: 0 22px 46px rgba(6, 30, 48, 0.24);
+  }
+}
+
+.attendance-role-profile,
+.service-card {
+  cursor: pointer;
+}
+
+.attendance-role-profile .role-action b,
+.service-card .role-action b {
+  display: inline-block;
+  transition: transform 240ms var(--ux-spring);
+}
+
+.attendance-role-profile:hover .role-action b,
+.attendance-role-profile:focus-visible .role-action b,
+.service-card:hover .role-action b {
+  transform: translate(3px, -3px);
+}
+
+/* Tombol utama hero: sedikit "magnet" */
+.ux-magnet {
+  transition: transform 220ms var(--ux-ease), box-shadow 220ms var(--ux-ease);
+}
+
+/* ---------- Navigasi landing ---------- */
+.nav-menu a {
+  position: relative;
+}
+
+.nav-menu a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 320ms var(--ux-ease);
+}
+
+.nav-menu a:hover::after,
+.nav-menu a:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* ---------- Toast / pesan sistem ---------- */
+.account-message:not([hidden]),
+.home-page .account-message:not([hidden]) {
+  position: fixed;
+  top: 18px;
+  left: 50%;
+  z-index: 1900;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: min(92vw, 520px);
+  width: max-content;
+  margin: 0;
+  padding: 12px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 14px;
+  background: rgba(11, 42, 59, 0.94);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.45;
+  box-shadow: 0 18px 44px rgba(4, 20, 34, 0.35);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  transform: translateX(-50%);
+  animation: ux-toast-in 420ms var(--ux-spring) both;
+}
+
+.account-message[hidden] {
+  display: none;
+}
+
+@keyframes ux-toast-in {
+  from { opacity: 0; transform: translate(-50%, -16px) scale(0.96); }
+  to { opacity: 1; transform: translate(-50%, 0) scale(1); }
+}
+
+.network-status-banner:not([hidden]) {
+  animation: ux-banner-in 360ms var(--ux-ease) both;
+  box-shadow: 0 6px 18px rgba(15, 42, 69, 0.08);
+}
+
+@keyframes ux-banner-in {
+  from { opacity: 0; transform: translateY(-8px); }
+}
+
+.login-message {
+  transition: color 200ms ease, opacity 200ms ease;
+}
+
+.login-message:not(:empty) {
+  animation: ux-banner-in 300ms var(--ux-ease) both;
+}
+
+/* ---------- Modal masuk / daftar ---------- */
+.login-modal {
+  -webkit-backdrop-filter: blur(10px) saturate(1.1);
+  backdrop-filter: blur(10px) saturate(1.1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .login-modal:not(.service-modal) .login-box,
+  .service-modal .service-selection-box {
+    animation: ux-dialog-in 460ms var(--ux-spring) both;
+  }
+
+  .service-card-grid .service-card {
+    animation: ux-card-pop 520ms var(--ux-spring) both;
+  }
+
+  .service-card-grid .service-card:nth-child(2) { animation-delay: 70ms; }
+  .service-card-grid .service-card:nth-child(3) { animation-delay: 140ms; }
+}
+
+@keyframes ux-dialog-in {
+  from { opacity: 0; transform: translateY(24px) scale(0.94); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes ux-card-pop {
+  from { opacity: 0; transform: translateY(14px) scale(0.94); }
+  to { opacity: 1; transform: none; }
+}
+
+.close-button {
+  transition: transform 240ms var(--ux-spring), background-color 200ms ease;
+}
+
+.close-button:hover {
+  transform: rotate(90deg);
+}
+
+/* Isian formulir */
+.login-box input,
+.register-box input,
+.login-box select,
+.register-box select,
+.student-profile-form input,
+.student-profile-form select,
+.admin-form-grid input,
+.admin-form-grid select {
+  transition: border-color 180ms ease, box-shadow 220ms ease, background-color 180ms ease;
+}
+
+.login-box input:hover:not(:focus),
+.register-box input:hover:not(:focus) {
+  border-color: #9bb4c6;
+}
+
+.login-box input:user-invalid,
+.register-box input:user-invalid,
+.student-profile-form input:user-invalid {
+  border-color: var(--ux-danger);
+  background-color: #fff8f7;
+}
+
+.login-box input:user-valid,
+.register-box input:user-valid {
+  border-color: #4cb98a;
+}
+
+.password-toggle {
+  transition: transform 200ms var(--ux-spring), color 200ms ease;
+}
+
+.password-toggle:hover {
+  transform: scale(1.15);
+}
+
+/* ---------- Dashboard: kartu ringkasan ---------- */
+.student-summary-card,
+.admin-stat-card,
+.room-card {
+  overflow: hidden;
+}
+
+.student-summary-card a,
+.student-panel-heading a {
+  position: relative;
+}
+
+.student-summary-card a::after {
+  transition: transform 260ms var(--ux-spring);
+}
+
+.student-summary-card:hover a::after {
+  transform: translateX(4px);
+}
+
+/* Angka besar: hitung naik */
+.ux-count {
+  display: inline-block;
+}
+
+/* ---------- Bilah progres: isi dari kiri ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .attendance-progress-fill,
+  .admin-percent-fill {
+    transform-origin: left center;
+    animation: ux-fill 1100ms var(--ux-ease) 280ms both;
+  }
+}
+
+@keyframes ux-fill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+.attendance-progress-track,
+.admin-percent-track {
+  overflow: hidden;
+}
+
+/* ---------- Tabel ---------- */
+.attendance-table tbody tr {
+  transition: background-color 160ms ease;
+}
+
+@media (hover: hover) {
+  .attendance-table tbody tr:hover {
+    background: rgba(8, 145, 162, 0.07);
+  }
+}
+
+.attendance-table tbody tr:focus-within {
+  background: rgba(8, 145, 162, 0.1);
+}
+
+.attendance-table-wrap {
+  position: relative;
+  scrollbar-gutter: stable;
+}
+
+/* Keadaan kosong: ajakan, bukan dinding teks */
+.admin-empty {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 28px 16px;
+  border: 1.5px dashed #c5d4e6;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #f9fcfe, #f3f8fc);
+  color: #5a6c86;
+  text-align: center;
+}
+
+.admin-empty::before {
+  content: "";
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230891a2' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7h16M4 12h10M4 17h6'/%3E%3C/svg%3E")
+    center / 22px no-repeat,
+    #e4f5f8;
+}
+
+td > .admin-empty,
+.attendance-table .admin-empty {
+  padding: 18px 10px;
+}
+
+/* ---------- Stepper absensi ---------- */
+.attendance-progress {
+  position: relative;
+  counter-reset: ux-step;
+}
+
+.attendance-progress-step {
+  position: relative;
+  overflow: hidden;
+}
+
+.attendance-progress-step::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--ux-teal), #3dd6c4);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 520ms var(--ux-ease);
+}
+
+.attendance-progress-step.is-current::after {
+  transform: scaleX(0.5);
+}
+
+.attendance-progress-step.is-complete::after {
+  transform: scaleX(1);
+  background: var(--ux-ok);
+}
+
+.attendance-step-number {
+  transition: background-color 260ms ease, color 260ms ease, transform 360ms var(--ux-spring);
+}
+
+.attendance-progress-step.is-current .attendance-step-number {
+  transform: scale(1.12);
+  box-shadow: 0 0 0 5px var(--ux-teal-glow);
+}
+
+.attendance-progress-step.is-complete .attendance-step-number {
+  font-size: 0;
+}
+
+.attendance-progress-step.is-complete .attendance-step-number::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .attendance-progress-step.is-current .attendance-step-number {
+    animation: ux-step-pulse 2.2s ease-in-out infinite;
+  }
+}
+
+@keyframes ux-step-pulse {
+  0%, 100% { box-shadow: 0 0 0 4px var(--ux-teal-glow); }
+  50% { box-shadow: 0 0 0 8px rgba(8, 145, 162, 0.06); }
+}
+
+/* Perbaikan tata letak: teks ketentuan tidak menempel ke kartu */
+.student-content-panel > .form-help,
+.verification-layout + .form-help,
+.verification-layout + p,
+.verification-layout ~ .form-help {
+  margin-top: 22px;
+}
+
+.verification-layout {
+  margin-bottom: 4px;
+}
+
+.verification-controls {
+  padding-bottom: 20px;
+}
+
+/* Layar sukses absensi */
+.attendance-success-screen[open] .attendance-success-card {
+  animation: ux-dialog-in 520ms var(--ux-spring) both;
+}
+
+.attendance-success-icon {
+  animation: ux-check-pop 700ms var(--ux-spring) 160ms both;
+}
+
+@keyframes ux-check-pop {
+  from { transform: scale(0.3) rotate(-12deg); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+
+.attendance-success-screen::backdrop {
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+/* ---------- Navigasi drawer ---------- */
+.dashboard-menu-backdrop {
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  transition: opacity 320ms ease;
+}
+
+.dashboard-nav-link {
+  position: relative;
+  transition:
+    transform 260ms var(--ux-ease),
+    background-color 200ms ease,
+    box-shadow 200ms ease,
+    color 200ms ease;
+}
+
+@media (hover: hover) {
+  .dashboard-nav-link:not([aria-current="page"]):hover {
+    transform: translateX(4px);
+  }
+}
+
+.dashboard-nav-arrow {
+  transition: transform 260ms var(--ux-spring), opacity 200ms ease;
+}
+
+.dashboard-nav-link:hover .dashboard-nav-arrow {
+  transform: translateX(4px);
+}
+
+.dashboard-nav-icon {
+  transition: transform 300ms var(--ux-spring);
+}
+
+.dashboard-nav-link:hover .dashboard-nav-icon {
+  transform: scale(1.1) rotate(-4deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body.dashboard-menu-open .dashboard-nav-link {
+    animation: ux-nav-in 420ms var(--ux-ease) both;
+  }
+
+  body.dashboard-menu-open .dashboard-nav-link:nth-of-type(1) { animation-delay: 60ms; }
+  body.dashboard-menu-open .dashboard-nav-link:nth-of-type(2) { animation-delay: 100ms; }
+  body.dashboard-menu-open .dashboard-nav-link:nth-of-type(3) { animation-delay: 140ms; }
+  body.dashboard-menu-open .dashboard-nav-link:nth-of-type(4) { animation-delay: 180ms; }
+  body.dashboard-menu-open .dashboard-nav-link:nth-of-type(5) { animation-delay: 220ms; }
+  body.dashboard-menu-open .dashboard-nav-link:nth-of-type(6) { animation-delay: 260ms; }
+  body.dashboard-menu-open .dashboard-nav-link:nth-of-type(7) { animation-delay: 300ms; }
+}
+
+@keyframes ux-nav-in {
+  from { opacity: 0; transform: translateX(-18px); }
+}
+
+/* Tombol hamburger -> silang */
+.dashboard-menu-toggle span {
+  transition: transform 320ms var(--ux-ease), opacity 200ms ease;
+}
+
+.dashboard-menu-toggle[aria-expanded="true"] span:nth-child(1) {
+  transform: translateY(6px) rotate(45deg);
+}
+
+.dashboard-menu-toggle[aria-expanded="true"] span:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0.2);
+}
+
+.dashboard-menu-toggle[aria-expanded="true"] span:nth-child(3) {
+  transform: translateY(-6px) rotate(-45deg);
+}
+
+/* ---------- Tab dan kontrol admin ---------- */
+.admin-tab {
+  transition: background-color 200ms ease, color 200ms ease, box-shadow 200ms ease, transform 200ms var(--ux-ease);
+}
+
+.admin-tab:hover:not(.is-active) {
+  transform: translateY(-1px);
+}
+
+.admin-search input:focus-visible {
+  box-shadow: 0 0 0 4px var(--ux-teal-glow);
+}
+
+.admin-edit-dialog[open],
+.admin-create-dialog[open] {
+  animation: ux-dialog-in 420ms var(--ux-spring) both;
+}
+
+.admin-edit-dialog::backdrop,
+.admin-create-dialog::backdrop {
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+/* ---------- Chat mengambang ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .nav-chat-badge,
+  .admin-chat-unread-pill {
+    animation: ux-badge-pulse 2.4s ease-in-out infinite;
+  }
+}
+
+@keyframes ux-badge-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.12); }
+}
+
+/* ---------- Layar sentuh dan ponsel ---------- */
+@media (pointer: coarse) {
+  .nav-button,
+  .home-button,
+  .submit-button,
+  .room-action,
+  .location-button,
+  .dashboard-nav-link,
+  .admin-tab {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 640px) {
+  .account-message:not([hidden]),
+  .home-page .account-message:not([hidden]) {
+    top: 12px;
+    width: calc(100vw - 32px);
+    max-width: none;
+  }
+
+  .attendance-table-wrap {
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent);
+    mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent);
+  }
+
+  .attendance-progress-step.is-current::after {
+    transform: scaleX(0.6);
+  }
+}
+
+@media (max-width: 480px) {
+  .login-modal .login-box,
+  .service-modal .service-selection-box {
+    max-height: calc(100dvh - 24px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
+
+/* ---------- Perbaikan tata letak landing ---------- */
+/* Judul bagian "Fitur" tidak lagi terjepit di kolom sempit */
+.home-page:not(.student-app) .home-section-intro {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 760px;
+  row-gap: 14px;
+  text-align: left;
+}
+
+.home-page:not(.student-app) .home-section-intro h2 {
+  max-width: 18ch;
+  text-align: left;
+}
+
+.home-page:not(.student-app) .home-section-intro > p:last-child {
+  max-width: 54ch;
+  text-align: left;
+}
+
+/* Label kartu fitur selebar teksnya saja */
+.home-page:not(.student-app) .feature-card-tag {
+  align-self: flex-start;
+  width: fit-content;
+  margin-top: auto;
+  padding: 7px 12px;
+  border-radius: 999px;
+  line-height: 1;
+}
+
+/* ---------- Hormati preferensi gerak ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+
+  .ux-ripple,
+  .ux-glow {
+    display: none;
+  }
+
+  .ux-progress::after {
+    transition: none;
+  }
+
+  .attendance-progress-fill,
+  .admin-percent-fill,
+  .attendance-step-number,
+  .nav-chat-badge,
+  .admin-chat-unread-pill {
+    animation: none !important;
+  }
+}
