@@ -8,9 +8,9 @@
     <meta name="theme-color" content="#102a38" />
     <link rel="icon" type="image/png" sizes="256x256" href="siabak-favicon.png?v=20261125" />
     <link rel="stylesheet" href="Visual.css?v=20261217-home-refresh-v22" />
-    <link rel="stylesheet" href="SIABAK-Home.css?v=20261220-premium-v5-motion" />
+    <link rel="stylesheet" href="SIABAK-Home.css?v=20261222-interactive-steps-v1" />
     <link rel="stylesheet" href="SIABAK-UX.css?v=20261220-ux-v3-motion" />
-    <script src="SIABAK-UX.js?v=20261220-ux-v2-motion" defer></script>
+    <script src="SIABAK-UX.js?v=20261222-interactive-steps-v1" defer></script>
   </head>
 
   <body class="home-page">
@@ -143,21 +143,56 @@
             </div>
             <span class="community-section-number">ALUR 01—03</span>
           </div>
-          <div class="community-card-grid">
-            <article class="community-card">
-              <span class="workflow-step">LANGKAH 01</span>
-              <h3>Pilih kelas</h3>
-              <p>Pilih ruangan dan mata kuliah sesuai jadwal yang tersedia.</p>
+          <div class="attendance-stepper" role="tablist" aria-label="Langkah absensi">
+            <button class="attendance-step is-active" type="button" role="tab" id="attendance-step-tab-1" aria-selected="true" aria-controls="attendance-step-panel-1" tabindex="0">
+              <span class="attendance-step-number" aria-hidden="true">01</span>
+              <span class="attendance-step-copy">
+                <span class="workflow-step">LANGKAH 01</span>
+                <strong>Pilih kelas</strong>
+              </span>
+              <span class="attendance-step-arrow" aria-hidden="true">↗</span>
+            </button>
+            <button class="attendance-step" type="button" role="tab" id="attendance-step-tab-2" aria-selected="false" aria-controls="attendance-step-panel-2" tabindex="-1">
+              <span class="attendance-step-number" aria-hidden="true">02</span>
+              <span class="attendance-step-copy">
+                <span class="workflow-step">LANGKAH 02</span>
+                <strong>Verifikasi diri</strong>
+              </span>
+              <span class="attendance-step-arrow" aria-hidden="true">↗</span>
+            </button>
+            <button class="attendance-step" type="button" role="tab" id="attendance-step-tab-3" aria-selected="false" aria-controls="attendance-step-panel-3" tabindex="-1">
+              <span class="attendance-step-number" aria-hidden="true">03</span>
+              <span class="attendance-step-copy">
+                <span class="workflow-step">LANGKAH 03</span>
+                <strong>Catat kehadiran</strong>
+              </span>
+              <span class="attendance-step-arrow" aria-hidden="true">↗</span>
+            </button>
+          </div>
+          <div class="attendance-step-panels">
+            <article class="attendance-step-panel" role="tabpanel" id="attendance-step-panel-1" aria-labelledby="attendance-step-tab-1" tabindex="0">
+              <div class="attendance-step-panel-copy">
+                <span class="attendance-step-panel-label">ALUR ABSENSI · LANGKAH 01</span>
+                <h3>Pilih kelas</h3>
+                <p>Pilih ruangan dan mata kuliah sesuai jadwal yang tersedia.</p>
+              </div>
+              <span class="attendance-step-panel-index" aria-hidden="true">01</span>
             </article>
-            <article class="community-card">
-              <span class="workflow-step">LANGKAH 02</span>
-              <h3>Verifikasi diri</h3>
-              <p>Periksa lokasi dalam radius kelas, lalu ikuti tahapan biometrik.</p>
+            <article class="attendance-step-panel" role="tabpanel" id="attendance-step-panel-2" aria-labelledby="attendance-step-tab-2" tabindex="0" hidden>
+              <div class="attendance-step-panel-copy">
+                <span class="attendance-step-panel-label">ALUR ABSENSI · LANGKAH 02</span>
+                <h3>Verifikasi diri</h3>
+                <p>Periksa lokasi dalam radius kelas, lalu ikuti tahapan biometrik.</p>
+              </div>
+              <span class="attendance-step-panel-index" aria-hidden="true">02</span>
             </article>
-            <article class="community-card">
-              <span class="workflow-step">LANGKAH 03</span>
-              <h3>Catat kehadiran</h3>
-              <p>Kehadiran tersimpan setelah seluruh pemeriksaan berhasil.</p>
+            <article class="attendance-step-panel" role="tabpanel" id="attendance-step-panel-3" aria-labelledby="attendance-step-tab-3" tabindex="0" hidden>
+              <div class="attendance-step-panel-copy">
+                <span class="attendance-step-panel-label">ALUR ABSENSI · LANGKAH 03</span>
+                <h3>Catat kehadiran</h3>
+                <p>Kehadiran tersimpan setelah seluruh pemeriksaan berhasil.</p>
+              </div>
+              <span class="attendance-step-panel-index" aria-hidden="true">03</span>
             </article>
           </div>
         </div>
@@ -346,6 +381,6 @@
     </footer>
 
     <script src="Wilayah.js?v=20261129"></script>
-    <script src="Login.js?v=20261217-scroll-motion-v23"></script>
+    <script src="Login.js?v=20261222-modal-focus-v24"></script>
     </body>
 </html>

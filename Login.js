@@ -33,6 +33,8 @@ const clearLocationButton = document.getElementById("clear-location");
 const locationStatus = document.getElementById("location-status");
 const latitudeInput = document.getElementById("register-latitude");
 const longitudeInput = document.getElementById("register-longitude");
+const modalElements = [serviceModal, loginModal, registerModal];
+let modalReturnFocus = null;
 const locationPicker = window.createSiabakLocationPicker({
 	countrySelect: document.getElementById("register-country"),
 	countryManualInput: document.getElementById("register-country-manual"),
@@ -52,6 +54,44 @@ const locationPicker = window.createSiabakLocationPicker({
 	manualVillageInput: document.getElementById("register-village-manual"),
 	internationalProvinceOptions: document.getElementById("international-province-options"),
 });
+
+function rememberModalTrigger(trigger) {
+	if (modalElements.every((modal) => modal.hidden)) {
+		modalReturnFocus = trigger instanceof HTMLElement ? trigger : document.activeElement;
+	}
+}
+
+function restoreModalFocus() {
+	if (modalElements.some((modal) => !modal.hidden)) {
+		return;
+	}
+
+	const target = modalReturnFocus;
+	modalReturnFocus = null;
+	if (target instanceof HTMLElement && target.isConnected && target.getClientRects().length > 0) {
+		target.focus();
+	}
+}
+
+function trapModalFocus(event, modal) {
+	const focusable = [...modal.querySelectorAll(
+		'a[href], button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])'
+	)].filter((element) => element.getClientRects().length > 0 && element.getAttribute("aria-hidden") !== "true");
+
+	if (focusable.length === 0) {
+		return;
+	}
+
+	const first = focusable[0];
+	const last = focusable[focusable.length - 1];
+	if (event.shiftKey && (document.activeElement === first || !modal.contains(document.activeElement))) {
+		event.preventDefault();
+		last.focus();
+	} else if (!event.shiftKey && (document.activeElement === last || !modal.contains(document.activeElement))) {
+		event.preventDefault();
+		first.focus();
+	}
+}
 
 async function sendRegistrationRequest(formData) {
 	const controller = new AbortController();
@@ -74,13 +114,15 @@ function openLoginModal(event) {
 	if (event) {
 		event.preventDefault();
 	}
+	rememberModalTrigger(event?.currentTarget);
 	registerModal.hidden = true;
 	loginModal.hidden = false;
 	document.body.style.overflow = "hidden";
 	document.getElementById("username").focus();
 }
 
-function openRegisterModal() {
+function openRegisterModal(event) {
+	rememberModalTrigger(event?.currentTarget);
 	loginModal.hidden = true;
 	registerModal.hidden = false;
 	document.body.style.overflow = "hidden";
@@ -93,6 +135,7 @@ function closeLoginModal() {
 	if (registerModal.hidden) {
 		document.body.style.overflow = "";
 	}
+	restoreModalFocus();
 }
 
 function closeRegisterModal() {
@@ -100,21 +143,25 @@ function closeRegisterModal() {
 	if (loginModal.hidden) {
 		document.body.style.overflow = "";
 	}
+	restoreModalFocus();
 }
 
 function openServiceModal(event) {
 	if (event) {
 		event.preventDefault();
 	}
+	rememberModalTrigger(event?.currentTarget);
 	registerModal.hidden = true;
 	loginModal.hidden = true;
 	serviceModal.hidden = false;
 	document.body.style.overflow = "hidden";
+	serviceModal.querySelector(".service-card")?.focus();
 }
 
 function closeServiceModal() {
 	serviceModal.hidden = true;
 	document.body.style.overflow = "";
+	restoreModalFocus();
 }
 
 const roleLabels = {
@@ -129,10 +176,11 @@ function openLoginForRole(role) {
 		return;
 	}
 
+	rememberModalTrigger(document.activeElement);
 	loginRoleSelect.value = role;
 	loginTitle.textContent = `Masuk Sebagai ${roleLabel}`;
 	loginForm.querySelector(".auth-switch").hidden = role !== "mahasiswa";
-	closeServiceModal();
+	serviceModal.hidden = true;
 	loginModal.hidden = false;
 	document.body.style.overflow = "hidden";
 	loginMessage.textContent = "";
@@ -185,7 +233,7 @@ logoutButton.addEventListener("click", async () => {
 });
 openRegisterButton.addEventListener("click", openRegisterModal);
 openLoginButton.addEventListener("click", () => {
-	closeRegisterModal();
+	registerModal.hidden = true;
 	loginModal.hidden = false;
 	document.body.style.overflow = "hidden";
 	document.getElementById("username").focus();
@@ -205,14 +253,20 @@ registerModal.addEventListener("click", (event) => {
 });
 
 document.addEventListener("keydown", (event) => {
+	const activeModal = modalElements.find((modal) => !modal.hidden);
 	if (event.key === "Escape") {
-		if (!registerModal.hidden) {
+		if (activeModal === registerModal) {
 			closeRegisterModal();
-		} else if (!loginModal.hidden) {
+		} else if (activeModal === loginModal) {
 			closeLoginModal();
-		} else if (!serviceModal.hidden) {
+		} else if (activeModal === serviceModal) {
 			closeServiceModal();
 		}
+		return;
+	}
+
+	if (event.key === "Tab" && activeModal) {
+		trapModalFocus(event, activeModal);
 	}
 });
 
@@ -316,7 +370,7 @@ registerForm.addEventListener("submit", async (event) => {
 		longitudeInput.value = "";
 		clearLocationButton.hidden = true;
 		locationStatus.textContent = "Belum ada lokasi yang dipilih.";
-		closeRegisterModal();
+		registerModal.hidden = true;
 		loginModal.hidden = false;
 		document.body.style.overflow = "hidden";
 		document.getElementById("username").value = registeredUsername;
