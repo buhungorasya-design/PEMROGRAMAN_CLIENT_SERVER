@@ -824,6 +824,18 @@
   color: var(--siabak-gold);
 }
 
+.home-page:not(.student-app) .home-footer .footer-policy-link {
+  color: #bed0da;
+  text-decoration-color: rgba(190, 208, 218, 0.55);
+  text-underline-offset: 3px;
+}
+
+.home-page:not(.student-app) .home-footer .footer-policy-link:hover,
+.home-page:not(.student-app) .home-footer .footer-policy-link:focus-visible {
+  color: #ffffff;
+  text-decoration-color: currentColor;
+}
+
 .home-page:not(.student-app) .login-modal {
   z-index: 1000;
   display: grid;

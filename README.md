@@ -29,6 +29,8 @@ Pendaftaran mengirim kode 6 digit ke email yang dimasukkan. Kode berlaku 10 meni
 
 ### Railway
 
+Setelah aplikasi ter-deploy, gunakan `https://siabaksistemabsensiakademik.up.railway.app/Privacy-Policy.html` sebagai URL Privacy Policy pada Branding Google OAuth.
+
 1. Buat project di [Google Cloud Console](https://console.cloud.google.com/) dan aktifkan **Gmail API**.
 2. Konfigurasikan **OAuth consent screen**. Jika status aplikasi **Testing**, tambahkan akun Gmail pengirim sebagai test user; refresh token dalam mode Testing umumnya kedaluwarsa setelah 7 hari.
 3. Buat OAuth Client ID tipe **Web application**, lalu tambahkan `https://developers.google.com/oauthplayground` sebagai authorized redirect URI.
